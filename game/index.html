@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainsmith — Forge the Word Chain</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="masthead">
+    <div class="brand"><span class="brand-mark">⛓</span> CHAINSMITH</div>
+    <div class="tagline">Forge the longest word chain in the smithy</div>
+  </header>
+
+  <!-- ============ START SCREEN ============ -->
+  <section id="screen-start" class="screen">
+    <h1 class="game-title">CHAINSMITH</h1>
+    <p class="game-sub">One word links to the next by its last letter. How long a chain can you forge before it cracks?</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <div class="rule"><span class="rule-badge">1</span><p><strong>Link by the last letter.</strong> The forge shows a word, say <em>EMBER</em>. Your word must start with its last letter: <em>R</em> — try <em>ROCKET</em>. Then the next word starts with <em>T</em>, and so on.</p></div>
+      <div class="rule"><span class="rule-badge">2</span><p><strong>Chase the Spark.</strong> Each turn one letter glows as the <span class="spark-word">SPARK</span>. Any word containing it scores <strong>double points</strong>.</p></div>
+      <div class="rule"><span class="rule-badge">3</span><p><strong>Mind the clock and the cracks.</strong> You have 45 seconds per link. A wrong word, a repeat, or a cold timer cracks the chain — <strong>three cracks and it breaks</strong>.</p></div>
+      <div class="rule"><span class="rule-badge">4</span><p><strong>The forge heats up.</strong> Every four links the minimum word length grows, and clean streaks raise your score multiplier up to ×4. Stuck? A hint costs 25 points.</p></div>
+      <p class="controls"><strong>Controls:</strong> type a word on your keyboard and press <kbd>Enter</kbd> to forge it. Buttons and the hint work with the mouse too.</p>
+    </div>
+
+    <button id="btn-start" class="big-btn">Start forging</button>
+    <p id="best-line" class="best-line"></p>
+  </section>
+
+  <!-- ============ PLAY SCREEN ============ -->
+  <section id="screen-play" class="screen hidden">
+    <div id="hud">
+      <div class="hud-cell"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-cell"><span class="hud-label">Links</span><span id="hud-links" class="hud-value">0</span></div>
+      <div class="hud-cell"><span class="hud-label">Multiplier</span><span id="hud-mult" class="hud-value">×1</span></div>
+      <div class="hud-cell"><span class="hud-label">Chain health</span><span id="hud-cracks" class="hud-value"></span></div>
+    </div>
+
+    <div id="timer-track"><div id="timer-bar"></div></div>
+
+    <div id="spark-banner">SPARK LETTER <span id="spark-letter">E</span> — words containing it score double</div>
+
+    <div id="current-wrap">
+      <div class="current-label">The chain ends with</div>
+      <div id="current-word"></div>
+      <div id="next-prompt">Forge a word starting with <span id="next-letter">R</span> <span id="min-note"></span></div>
+    </div>
+
+    <form id="guess-form" autocomplete="off">
+      <input id="guess-input" type="text" placeholder="type your word…" aria-label="Your word" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button id="btn-forge" class="big-btn" type="submit">Forge it</button>
+      <button id="btn-hint" class="ghost-btn" type="button">Hint (−25)</button>
+    </form>
+    <div id="feedback" aria-live="polite"></div>
+
+    <div id="chain-wrap">
+      <div class="chain-label">Your chain so far</div>
+      <div id="chain"></div>
+    </div>
+  </section>
+
+  <!-- ============ END SCREEN ============ -->
+  <section id="screen-end" class="screen hidden">
+    <h1 class="game-title small">THE CHAIN BROKE</h1>
+    <p id="end-rank" class="end-rank"></p>
+    <div id="end-stats">
+      <div class="stat"><span class="stat-value" id="stat-score">0</span><span class="stat-label">final score</span></div>
+      <div class="stat"><span class="stat-value" id="stat-links">0</span><span class="stat-label">links forged</span></div>
+      <div class="stat"><span class="stat-value" id="stat-longest">—</span><span class="stat-label">longest word</span></div>
+      <div class="stat"><span class="stat-value" id="stat-streak">0</span><span class="stat-label">best streak</span></div>
+    </div>
+    <div class="chain-label">The full chain</div>
+    <div id="end-chain"></div>
+    <p id="end-best" class="best-line"></p>
+    <button id="btn-again" class="big-btn">Forge a new chain</button>
+  </section>
+
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
